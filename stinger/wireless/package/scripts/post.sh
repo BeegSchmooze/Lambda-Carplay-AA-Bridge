@@ -38,6 +38,7 @@ apply_proj || undo "projection flags"
 run_audio post || undo "audio part"
 sync
 sys_ro
+reset_aa_key
 apps_release
 log "all parts installed ($PKG) - rebooting"
 retire_usb_descriptor

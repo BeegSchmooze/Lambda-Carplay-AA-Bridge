@@ -240,6 +240,21 @@ apps_release() {
     return 0
 }
 
+# update 29: stock Android Auto keeps the head unit's Bluetooth address encrypted with a key made from
+# the head-unit model name, which changes when the Android Auto wireless feature goes on or off
+# (standard_m_5 / standard_m_5_wireless). A stale file crashes the app on every connection
+# (StringIndexOutOfBounds in BluetoothEndpoint.init). Removed while the app is stopped; it makes a new one.
+AA_KEYFILE=/data/data/com.google.android.projection.sink/shared_prefs/local_bt_addr.xml
+reset_aa_key() {
+    [ -f "$AA_KEYFILE" ] || return 0
+    if rm -f "$AA_KEYFILE" 2>/dev/null && [ ! -f "$AA_KEYFILE" ]; then
+        log "cleared the Android Auto app's saved Bluetooth key (it makes a new one)"
+    else
+        log "WARN: could not remove $AA_KEYFILE"
+    fi
+    return 0
+}
+
 wipe_dalvik() {
     local _n
     for _n in $APPS; do

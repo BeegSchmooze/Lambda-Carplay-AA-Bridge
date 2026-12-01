@@ -27,6 +27,7 @@ remove_build_dir
 apply_aalib || undo "Android Auto library patch"
 sync
 sys_ro
+reset_aa_key
 apps_release
 log "all parts installed ($PKG) - rebooting"
 retire_usb_descriptor

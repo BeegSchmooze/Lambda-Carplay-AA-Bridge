@@ -18,6 +18,7 @@ restore_proj || _rc=1
 run_audio preun || _rc=1
 sync
 sys_ro
+reset_aa_key
 apps_release
 if [ $_rc != 0 ]; then
     log "keeping $BACKUP_DIR"

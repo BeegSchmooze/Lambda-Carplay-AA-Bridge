@@ -14,6 +14,7 @@ restore_apps || _rc=1
 restore_aalib || _rc=1
 sync
 sys_ro
+reset_aa_key
 apps_release
 if [ $_rc != 0 ]; then
     log "keeping $BACKUP_DIR"

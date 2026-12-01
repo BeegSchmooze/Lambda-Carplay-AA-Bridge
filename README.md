@@ -14,8 +14,12 @@ v1.1 it is **standalone**: HMG Leafia Plus does not need to be installed.
 > Unofficial. Not affiliated with Hyundai, Kia, Genesis, Google, Apple, the
 > NEMESIS project or HMG Leafia Plus. You use it at your own risk.
 
-## Status (v1.5)
+## Status (v1.6)
 
+v1.6 fixes **wired Android Auto after an uninstall**: the stock Android Auto app kept a saved key
+file that stopped matching once the wireless feature was switched off again, and crashed whenever a
+phone was plugged in. Install and uninstall now clear that file (the app makes a new one); a car
+that already has the problem is fixed by installing v1.6 once. Nothing else changes.
 v1.5 adds the **2026 firmware `260903`** (tested on a car by its owner), draws **CarPlay turns
 that came without an angle** (most Google Maps and many Apple Maps turns, which showed nothing
 before), makes the **HUD approach bar** behave like the car's own navigation (hidden until about
@@ -75,7 +79,8 @@ Work on the open items continues; see [docs/TECHNICAL.md](docs/TECHNICAL.md).
 
 A Stinger build of the G70 bridge for firmware `CKPE23.USA.0000.V015.012.260507`: wireless CarPlay
 and Android Auto over the car's own hotspot plus turn-by-turn on the HUD and cluster, standalone.
-Release asset: `Stinger-Wireless-v1.0.zip` (tag `stinger-wireless-v1.0`). Tested on a 2023 Stinger by its
+Release asset: `Stinger-Wireless-v1.1.zip` (tag `stinger-wireless-v1.1`; v1.1 = v1.0 plus the wired
+Android Auto fix from bridge v1.6). Tested on a 2023 Stinger by its
 owner (iPhone and Android), and reported working on a 2022 Stinger too. It needs the head unit's Wi-Fi
 card (the G70's BCM4359), which varies per head unit rather than by model year: one 2022 unit we probed
 has no Wi-Fi hardware at all (on such a unit, use the turn-by-turn package below).
@@ -96,7 +101,8 @@ Uninstall: NEMESIS Manager → Packages → `g70.carplay.bt` (the package keeps 
 A separate package for the Kia Stinger (2022, firmware `CKPE23.USA`): the phone's turn-by-turn on
 the head-up display and cluster with **wired** CarPlay and Android Auto (or a wireless dongle),
 the same as the G70 bridge's turn-by-turn part. It does not add wireless CarPlay / Android Auto.
-Release asset: `Stinger-TurnByTurn-v1.2.zip`. v1.2 moves the HUD approach bar through the trap frame the
+Release asset: `Stinger-TurnByTurn-v1.2.1.zip`. v1.2.1 adds the wired Android Auto fix from bridge v1.6
+(installing it also heals a car that uninstalled a wireless package earlier). v1.2 moves the HUD approach bar through the trap frame the
 HUD actually reads (hidden until about 0.3 mi before the turn, then counting down; v1.1's bar did not move
 on the Stinger; the same fix is confirmed in the Stinger wireless package) and draws CarPlay turns that
 came without an angle. The package id is
@@ -158,14 +164,14 @@ files and must match the tested build's checksum.
 
 ## Install
 
-1. Download the release zip (`G70-Bridge-v1.5.zip`) and unzip it onto the root
+1. Download the release zip (`G70-Bridge-v1.6.zip`) and unzip it onto the root
    of the USB drive. You should have `NEMESIS.data` and
    `packages/g70.carplay.bt.zip` at the top level. Do not unzip
    `g70.carplay.bt.zip` itself.
 2. Plug the drive into the car with the head unit on.
 3. If an earlier build of this package is installed, NEMESIS first offers
-   **uninstall**: accept it. Then accept **install**. (v1.5 can also install
-   straight over v1.4, v1.3, update 24, v1.2, v1.1 and the earlier single-firmware
+   **uninstall**: accept it. Then accept **install**. (v1.6 can also install
+   straight over v1.5, v1.4, v1.3, update 24, v1.2, v1.1 and the earlier single-firmware
    builds, including the 260903 test build.)
 4. The head unit restarts. The first start after an install can take a few
    minutes, and Bluetooth may show "initializing" for a while; that is the apps
