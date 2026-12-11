@@ -77,5 +77,9 @@ u 25 "update 26 test on 251120" $W/prev/u26-g70.carplay.bt.zip 251120 IKFL.USA.0
 t 26 "260903: fresh install" 260903 IKFL.USA.0000.V016.010.260903 260903 &
 t 27 "260903: Android down" 260903 IKFL.USA.0000.V016.010.260903 260903 MOCK_ANDROID_DOWN=1 &
 u 28 "260903 bridge (owner test build)" $W/prev/g70-260903-t2-g70.carplay.bt.zip 260903 IKFL.USA.0000.V016.010.260903 &
+u 29 "v1.6 on 251120" $W/prev/v16-g70.carplay.bt.zip 251120 IKFL.USA.0000.V014.011.251120 &
+u 30 "v1.6 on 250818" $W/prev/v16-g70.carplay.bt.zip 250818 IKFL.USA.0000.V014.010.250818 &
+u 31 "v1.6 on 260507" $W/prev/v16-g70.carplay.bt.zip 260507 IKFL.USA.0000.V015.012.260507 &
+u 32 "v1.6 on 260903" $W/prev/v16-g70.carplay.bt.zip 260903 IKFL.USA.0000.V016.010.260903 &
 wait
 cat $O/[0-9]*.txt

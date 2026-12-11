@@ -15,7 +15,7 @@ PKGS = {
     'bridge': dict(
         id='g70.carplay.bt',
         name='G70 Wireless CarPlay / Android Auto',
-        version='1.5',
+        version='1.7',
         short='Wireless CarPlay/AA, turn-by-turn on the HUD and cluster',
         detail=('Wireless CarPlay and Android Auto for the Genesis G70, with the phone\'s turn-by-turn, '
                 'lanes and approach bar on the HUD and cluster. Firmware 251120, 250818, 260507, 260903; '

@@ -76,10 +76,22 @@ public final class LeafiaBar {
         return level(d, unit);
     }
 
+    /**
+     * Update 28: the turn frame's bar error. Level 0 with error 0 still drew an (empty) bar on the
+     * HUD and cluster the whole time the turn was far; error -1 (the micom's "none", nibble 15)
+     * hides it until the turn is inside WINDOW_M.
+     */
+    static final int NO_BAR = -1;
+
     /** CarPlay: the bar error that goes with cp() */
     public static int cpErr(float d, int distErr, int unit, int barErr) {
         if (distErr != 0 || meters(d, unit) < 0f) return barErr;
-        return 0;
+        return farErr(d, unit);
+    }
+
+    /** Android Auto (LeafiaAaTurns.sendTurn, valid distance): no bar while far, else 0 */
+    public static int farErr(float d, int unit) {
+        return levelOf(meters(d, unit)) == 0 ? NO_BAR : 0;
     }
 
     /** off-car check: java LeafiaBar */
@@ -102,6 +114,19 @@ public final class LeafiaBar {
                 System.out.println("FAIL " + d + " unit " + w[1] + ": " + got + ", want " + w[2]);
                 f++;
             }
+        }
+        // update 28: bar error -1 (no bar) while far, 0 inside the window, DiPO's own when the distance is bad
+        int[][] errs = { { 2000, 2, -1 }, { 32, 2, -1 }, { 28, 2, 0 }, { 900, 3, 0 }, { 100, 3, 0 } };
+        for (int[] w : errs) {
+            float d = w[1] == 2 ? w[0] / 100f : w[0];
+            if (farErr(d, w[1]) != w[2] || cpErr(d, 0, w[1], 7) != w[2]) {
+                System.out.println("FAIL err " + d + " unit " + w[1] + ": " + farErr(d, w[1]) + "/" + cpErr(d, 0, w[1], 7));
+                f++;
+            }
+        }
+        if (cpErr(100f, -1, 3, 7) != 7 || cpErr(-1f, 0, 3, 7) != 7) {
+            System.out.println("FAIL err: bad distance must keep DiPO's error");
+            f++;
         }
         System.out.println(f == 0 ? "ALL PASS" : f + " FAILED");
         if (f != 0) System.exit(1);

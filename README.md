@@ -14,8 +14,14 @@ v1.1 it is **standalone**: HMG Leafia Plus does not need to be installed.
 > Unofficial. Not affiliated with Hyundai, Kia, Genesis, Google, Apple, the
 > NEMESIS project or HMG Leafia Plus. You use it at your own risk.
 
-## Status (v1.6)
+## Status (v1.7)
 
+v1.7 makes **wireless Android Auto start by itself when the car starts**. At start-up the phone
+reconnects over Bluetooth and is ready for Android Auto a second or two before the car's projection
+hotspot is up; the stock projection app drops that request and never asks again, so Android Auto
+only started from the projection menu. The bridge now notices this, waits up to 90 s for the
+hotspot and then tells the projection app again that the phone is ready. Confirmed on a Stinger
+(Stinger wireless 1.2, the same fix); on the G70, mock-tested. Nothing else changes.
 v1.6 fixes **wired Android Auto after an uninstall**: the stock Android Auto app kept a saved key
 file that stopped matching once the wireless feature was switched off again, and crashed whenever a
 phone was plugged in. Install and uninstall now clear that file (the app makes a new one); a car
@@ -79,8 +85,12 @@ Work on the open items continues; see [docs/TECHNICAL.md](docs/TECHNICAL.md).
 
 A Stinger build of the G70 bridge for firmware `CKPE23.USA.0000.V015.012.260507`: wireless CarPlay
 and Android Auto over the car's own hotspot plus turn-by-turn on the HUD and cluster, standalone.
-Release asset: `Stinger-Wireless-v1.1.zip` (tag `stinger-wireless-v1.1`; v1.1 = v1.0 plus the wired
-Android Auto fix from bridge v1.6). Tested on a 2023 Stinger by its
+Release asset: `Stinger-Wireless-v1.2.zip` (tag `stinger-wireless-v1.2`). v1.2: wireless Android
+Auto starts by itself at car start (the fix in bridge v1.7, confirmed on the owner's Stinger), and
+the turn frame now sends "no bar" while the turn is farther than about 500 m (step one of the fix
+for an empty approach bar the Stinger HUD shows while the turn is far; that bar is still being
+looked into). v1.1 = v1.0 plus the wired Android Auto fix from bridge v1.6. v1.2 installs
+over v1.1. Tested on a 2023 Stinger by its
 owner (iPhone and Android), and reported working on a 2022 Stinger too. It needs the head unit's Wi-Fi
 card (the G70's BCM4359), which varies per head unit rather than by model year: one 2022 unit we probed
 has no Wi-Fi hardware at all (on such a unit, use the turn-by-turn package below).
